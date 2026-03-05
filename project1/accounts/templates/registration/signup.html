@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+
+
+<form method="post" style="margin-top:70px;">
+    <h2 style="text-align: center;font-family: Arial, Helvetica, sans-serif;color:grey">Sign Up</h2>
+    {% csrf_token %}
+
+<div style="margin-top: 50px;">
+    <div class="field" style="padding:2px;">
+        <input
+            type="text"
+            name="username"
+            placeholder="Username"
+            class="input1"
+            value="{{ form.username.value|default:'' }}"
+        >
+        {% comment %}Field-specific errors hidden; show only the global message below.{% endcomment %}
+    </div>
+{% csrf_token %}
+    <div class="field" style="padding:2px">
+
+        <input
+            type="password"
+            name="password1"
+            placeholder="Password"
+            class="input1"
+        >
+        {% comment %}Field-specific errors hidden; show only the global message below.{% endcomment %}
+    </div>
+{% csrf_token %}
+    <div class="field" style="padding:2px">
+        <input
+            type="password"
+            name="password2"
+            placeholder="Confirm Password"
+            class="input1"
+        >
+        {% comment %}Field-specific errors hidden; show only the global message below.{% endcomment %}
+    </div>
+
+ <div style="display:flex;gap:1px;align-items:center;justify-content: center;margin-top:4px;"> 
+    <button type="submit" class="button" style="background-color: green;color:white;border:none;cursor: pointer;">Create</button>
+    <button type="submit" class="button" style="background-color: grey;color:black;border:none;cursor: pointer;"><a href="{% url 'login' %}" style="color:white;text-decoration: none;">Log In</a></button>
+ </div>  
+</div>
+</form>
+
+{% if form.sucess %}
+    <div class="error error-message" style="text-align:center;margin-top: 30px;">
+        <div style="border-left:2px solid grey; width: 390px;margin-left:550px;">
+        <p style="color:red;font-family: Arial, Helvetica, sans-serif;font-weight: bold;margin-right: 325px;">error</p>
+        <p style="color:grey;font-family: Arial, Helvetica, sans-serif;font-weight: bold; font-size: small;">please enter all fields or please enter information correctly</p>
+        <p style="color:silver;font-family: Arial, Helvetica, sans-serif;font-weight: bold;font-size: small;margin-right: 254px">remember to use:</p>
+        <p style="color:grey;font-family: Arial, Helvetica, sans-serif;font-weight: bold;font-size: small;margin-right:260px;">-unique username</p>
+        <p style="color:grey;font-family: Arial, Helvetica, sans-serif;font-weight: bold;font-size: small;">-passwords more than 8 characters with alphabets,numbers<br>and symbols</p>
+        </div>
+
+    </div>
+{% endif %}
+
+{% if form.errors %}
+    <div class="error error-message" style="text-align:center;margin-top: 30px;">
+        <div style="border-left:2px solid grey; width: 390px;margin-left:550px;">
+        <p style="color:red;font-family: Arial, Helvetica, sans-serif;font-weight: bold;margin-right: 325px;">error</p>
+        <p style="color:grey;font-family: Arial, Helvetica, sans-serif;font-weight: bold; font-size: small;">please enter all fields or please enter information correctly</p>
+        <p style="color:silver;font-family: Arial, Helvetica, sans-serif;font-weight: bold;font-size: small;margin-right: 254px">remember to use:</p>
+        <p style="color:grey;font-family: Arial, Helvetica, sans-serif;font-weight: bold;font-size: small;margin-right:260px;">-unique username</p>
+        <p style="color:grey;font-family: Arial, Helvetica, sans-serif;font-weight: bold;font-size: small;">-passwords more than 8 characters with alphabets,numbers<br>and symbols</p>
+        </div>
+
+    </div>
+{% endif %}
+
+<script>
+    // Hide error messages after 3 seconds
+    window.addEventListener("DOMContentLoaded", function () {
+        var errors = document.querySelectorAll(".error-message");
+        if (!errors.length) return;
+        setTimeout(function () {
+            errors.forEach(function (el) {
+                el.style.display = "none";
+            });
+        }, 3000);
+    });
+</script>
+{% endblock %}

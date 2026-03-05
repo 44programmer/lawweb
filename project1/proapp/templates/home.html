@@ -1,0 +1,126 @@
+<!-- templates/home.html-->
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="home-page min-vh-100">
+  <style>
+    .home-page {
+      background-color: #e5e7eb;
+      color: grey;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .home-page div {
+      text-align: inherit;
+    }
+
+    .welcome-panel {
+      background: rgba(255, 255, 255, 0.35);
+      max-width: 860px;
+      min-height: 200px;
+      border-radius: 20px;
+      padding: 16px 20px;
+
+    }
+
+    .home-title {
+      font-size: 50px;
+      font-weight: 300;
+      margin: 0;
+      line-height: 1.2;
+      color: silver;
+    }
+
+    .plus-link {
+      text-decoration: none;
+      color:silver;
+     
+    }
+
+    .plus-link2 {
+      text-decoration: none;
+      color:palevioletred;
+     
+    }
+
+    .image-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .image-container {
+      width: 100%;
+      max-width: 220px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .image-container img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+    
+
+    .plus-link:hover {
+      color: #9ca3af;
+    }
+
+     .plus-link2:hover {
+      color: pink;
+    }
+
+    .text-center{
+      margin-bottom:250px;
+    }
+  </style>
+
+  <div class="container py-3 py-md-4 d-flex flex-column min-vh-100">
+    {% if user.is_authenticated %}
+
+    <div class="container-fluid" style="margin-top: 180px; padding: 10px;">
+        <p class="home-title">welcome {{ user.username }}</p>
+        <p > <a href="{% url 'imglib' %}" class="plus-link" aria-label="Open image library">click here to get started</a></p>
+       
+  ...
+    </div>
+
+    <div class="container-fluid " style="margin-top: 160px; padding: 10px;">
+      <div class="image-row">
+        <div class="image-container">
+          <img src="media/user_images/pass.jpg" class="card-img-top" alt="Profile image">
+        </div>
+        <div class="image-container">
+          <img src="media/user_images/pass.jpg" class="card-img-top" alt="Profile image">
+        </div>
+        <div class="image-container">
+          <img src="media/user_images/pass.jpg" class="card-img-top" alt="Profile image">
+        </div>
+      </div>
+      <h6 style="text-align: center;color:silver;font-style: bold; padding-top: 5px;"><a href="{% url 'imglib' %}" class="plus-link2" aria-label="Open image library">uploads</a></h6>
+    </div>
+
+
+
+  
+              
+
+
+
+    {% else %}
+      <div class="row flex-grow-1 align-items-center justify-content-center">
+        <div class="col-12 text-center">
+          <h2 style="color: grey;">welcome to imglib, please log in</h2>
+          <a href="{% url 'login' %}" class="btn btn-primary mt-2">log in</a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

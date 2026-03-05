@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 's1.css' %}">
+
+<form method="post" action="{% url 'login' %}" style="margin-top:70px;">
+    <h2 style="text-align: center;font-family: Arial, Helvetica, sans-serif;color:grey">Log In</h2>
+    {% csrf_token %}
+
+    {% if messages %}
+        <div id="signup-success" style="text-align:center;margin:8px 0;">
+            {% for message in messages %}
+                <p style="color:green;font-family: Arial, Helvetica, sans-serif;font-weight:bold;">{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div style="margin-top: 50px;">
+        <div class="field" style="padding:2px;">
+            <input
+                type="text"
+                name="username"
+                placeholder="Username"
+                class="input1"
+                required
+            >
+        </div>
+
+        <div class="field" style="padding:2px;">
+            <input
+                type="password"
+                name="password"
+                placeholder="Password"
+                class="input1"
+                required
+            >
+        </div>
+
+        <div style="display:flex;gap:1px;align-items:center;justify-content: center;margin-top:4px;"> 
+            <button type="submit" class="button" style="background-color: grey;color:white;border:none;cursor: pointer;min-width:110px;">Log In</button>
+            <a href="{% url 'signup' %}" class="button" style="background-color: grey;color:black;border:none;cursor: pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-width:110px;">Sign Up</a>
+        </div>  
+    </div>
+</form>
+
+<script>
+    // Fade out success message after 3 seconds
+    window.addEventListener("DOMContentLoaded", function () {
+        var el = document.getElementById("signup-success");
+        if (!el) return;
+        setTimeout(function () {
+            el.style.transition = "opacity 0.6s ease";
+            el.style.opacity = "0";
+        }, 3000);
+    });
+</script>
+{% endblock %}

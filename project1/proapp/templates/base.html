@@ -1,0 +1,60 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Django Auth Tutorial{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 's1.css' %}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <style>
+    .site-navbar {
+      background-color: #e5e7eb;
+    }
+
+    .top-link {
+      color: grey;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+
+    .top-link:hover {
+      color: #495057;
+    }
+
+    .admin-link {
+      color: palevioletred;
+    }
+  </style>
+</head>
+
+<body>
+  {% if user.is_authenticated %}
+    <div class="site-navbar">
+      <div class="container py-3 py-md-4">
+      <div class="d-flex justify-content-between align-items-center">
+        <h4 class="m-1" style="color:grey;">imglib</h4>
+        <div class="d-flex flex-wrap justify-content-end align-items-center gap-3 gap-md-4">
+          {% if user.is_staff or user.is_superuser %}
+            <a href="{% url 'admin_dashboard' %}" class="top-link admin-link">admin dashboard</a>
+          {% endif %}
+          <a href="{% url 'settings' %}" class="top-link">settings</a>
+          <form action="{% url 'logout' %}" method="post" class="m-0">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-link top-link p-0 border-0">log out</button>
+          </form>
+        </div>
+      </div>
+      </div>
+    </div>
+  {% endif %}
+  <main>
+    {% block content %}
+    {% endblock %}
+  </main>
+</body>
+
+</html>

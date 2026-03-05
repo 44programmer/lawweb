@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+    <link rel="stylesheet" href="{% static 's1.css' %}">
+    <body>
+
+<br><br>
+<div>
+        <form>
+            <label>Sign Up</label>
+            <br><br><br>
+            <input type="text" placeholder="Username" class="input1"><br><br>
+            <input type="password" placeholder="Password" class="input1">
+            <br><br><br><button type="submit" class="button"><a href="{% url 'login' %}" style="text-decoration: none;color: black;">Log-In</a></button>
+            <button type="submit" class="button" style="color:white;background-color:green;border:none;cursor: pointer;">Create</button>
+        </form>
+
+</div>      
+        
+    </body>
+</html>
