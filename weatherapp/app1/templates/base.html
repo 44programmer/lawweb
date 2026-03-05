@@ -1,0 +1,54 @@
+{% load static %}
+<html>
+    <head>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+      
+    </head>
+    <body>
+        <!--Navbar!-->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary py-3">
+  <div class="container">
+    <a class="navbar-brand fs-4 fw-bold" href="#">ABC Law</a>
+    
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+      <ul class="navbar-nav ms-auto gap-lg-3">
+        <li class="nav-item">
+          <a class="nav-link fs-5" aria-current="page" href="{% url 'base' %}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fs-5" href="{% url 'associate' %}">Associates</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fs-5" href="{% url 'tc' %}">T&C</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle fs-5" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            More
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="{% url 'faq' %}">FAQ</a></li>
+            <li><a class="dropdown-item" href="{% url 'qa' %}">QA Forum</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+    <!--Navbar-->
+    
+        {% block content%}
+
+        {% endblock %}
+
+<footer class="bg-secondary text-light mt-5 py-3">
+  <div class="container text-center">
+    <p class="mb-1">© 2026 ABC Law. All rights reserved.</p>
+    <small class="text-white">Email: contact@abclaw.com | Phone: +91 98765 43210</small>
+  </div>
+</footer>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>   
+    </body>
+</html>
+

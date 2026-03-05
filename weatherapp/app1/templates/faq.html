@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container">
+
+    <img src="{% static 'images/adboard1.png' %}" class="img-fluid d-block mx-auto py-5 w-100 rounded-5" >
+    <hr>
+    <h5 class="fs-2 text-center my-4 fw-normal">FAQ - Frequently Asked Questions</h5>
+    <hr>
+    <br>
+    <br>
+
+    <div class="container">
+        <div class="accordion" id="accordionExample" style="margin-bottom: 10px;">
+
+  <div class="accordion-item p-1"> <!--Acc1-->
+    <h2 class="accordion-header">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+        How do I schedule a consultation?
+      </button>
+    </h2>
+    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+      <div class="accordion-body">
+        You can contact us via <strong>phone</strong> or <strong>email</strong> and provide a <strong>brief summary of your legal issue</strong> to schedule a suitable slot.
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item p-1"> <!--Acc2-->
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+        Do you offer online legal consultation?
+      </button>
+    </h2>
+    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+      <div class="accordion-body">
+        Yes, online consultation is available for <strong>selected matter types and document review requests.</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item p-1"> <!--Acc3-->
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+        What documents should I bring for the first meeting?
+      </button>
+    </h2>
+    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+      <div class="accordion-body">
+        Please bring <strong>identity proof, relevant agreements, notices,</strong> and any <strong>prior correspondence</strong> related to your matter.
+      </div>
+    </div>
+  </div>
+
+   <div class="accordion-item p-1"> <!--Acc4-->
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+        Are consultation fees refundable?
+      </button>
+    </h2>
+    <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+      <div class="accordion-body">
+        Consultation fees are typically <strong>non-refundable once the session is completed</strong>, unless explicitly agreed otherwise.
+      </div>
+    </div>
+  </div>
+
+</div>
+    </div>
+
+
+
+   
+</div>
+
+{% endblock %}

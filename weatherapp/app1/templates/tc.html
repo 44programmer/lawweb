@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+    .container-xl{
+        width:1310px;
+        height:495px;
+        border:1px solid black;
+    }
+    p{
+        text-align: center;
+        margin-top: 10px;
+    }
+</style>
+<div class="container">
+
+    <img src="{% static 'images/lawbanner3.png' %}" class="img-fluid d-block mx-auto py-5 w-100 rounded-5" >
+    <hr>
+    <h5 class="fs-2 text-center my-4 fw-normal">Terms and Conditions (T&C)</h5>
+    <hr>
+    <br>
+
+    <div class="container">
+       <div class="card">
+
+  <div class="card-body">
+    <h5 class="text-center"><u>Terms and Conditions (T&C)</u></h5>
+    <br>
+
+    <p>Information on this website is for general informational purposes and does not create an attorney-client relationship.</p>
+    <p>Advice depends on case-specific facts and applicable laws. Please consult directly before taking legal action.</p>
+    <p>Forum content is community-contributed and should not be treated as formal legal advice.</p>
+    <p>By using this website, you agree to respectful conduct, privacy expectations, and compliance with applicable law.</p>
+    
+  </div>
+</div>
+        
+
+    </div>
+
+
+
+</div>
+
+{% endblock %}

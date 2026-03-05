@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .card-container{
+        display: flex;
+        gap:40px;
+    }
+</style>
+<div class="container">
+
+    <img src="{% static 'images/adboard2.png' %}" class="img-fluid d-block mx-auto py-5 w-100 rounded-5" >
+    <hr>
+    <h5 class="fs-2 text-center my-4 fw-normal">Associates</h5>
+    <hr>
+    <br>
+
+    <div class="container">
+        <div class="card-container">
+            <div class="card" style="width: 18rem;">
+                <img src="{% static 'images/lawperson.webp' %}" class="card-img-top mb-3" alt="...">
+                <div class="card-body ">
+                    <h5 class="card-title mb-3">Jhon Doe</h5>
+                    <p class="card-text mb-0">Criminal Lawyer</p>
+                    <a href="#" class="d-block mb-4 ">jhondoe@gmail.com</a>
+                    <div class="container">
+                        
+                    </div>
+                    <a href="#" class="btn btn-primary">Go somewhere</a>
+                </div>
+            </div>
+            <div class="card" style="width: 18rem;">
+                <img src="{% static 'images/lawperson.webp' %}" class="card-img-top mb-3" alt="...">
+                <div class="card-body ">
+                    <h5 class="card-title mb-3">Family Man</h5>
+                    <p class="card-text mb-0">Family Lawyer</p>
+                    <a href="#" class="d-block mb-4 ">familyman@gmail.com</a>
+                    <a href="#" class="btn btn-primary">Go somewhere</a>
+                </div>
+            </div>
+            <div class="card" style="width: 18rem;">
+                <img src="{% static 'images/lawperson.webp' %}" class="card-img-top mb-3" alt="...">
+                <div class="card-body ">
+                    <h5 class="card-title mb-3">Law User</h5>
+                    <p class="card-text mb-0">Civil Lawyer</p>
+                    <a href="#" class="d-block mb-4 ">lawuser@gmail.com</a>
+                    <a href="#" class="btn btn-primary">Go somewhere</a>
+                </div>
+            </div>
+            <div class="card" style="width: 18rem;">
+                <img src="{% static 'images/lawperson.webp' %}" class="card-img-top mb-3" alt="...">
+                <div class="card-body ">
+                    <h5 class="card-title mb-3">Land Lorder</h5>
+                    <p class="card-text mb-0">Property Lawyer</p>
+                    <a href="#" class="d-block mb-4 ">landlorder@gmail.com</a>
+                    <a href="#" class="btn btn-primary">Go somewhere</a>
+                </div>
+            </div>
+            
+
+            
+        </div>
+    </div>
+
+
+
+</div>
+
+
+
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+
+.box-container{
+    width:100%;
+    border:1px solid silver;
+    border-radius: 10px;
+    padding:24px;
+}
+</style>
+
+<div class="container">
+
+    <img src="{% static 'images/adboard1.png' %}" class="img-fluid d-block mx-auto py-5 w-100 rounded-5" >
+    <hr>
+    <h5 class="fs-2 text-center my-4 fw-normal">Q&A Forum</h5>
+    <hr>
+    <br>
+    <br>
+
+    <div class="container">
+        <h2 class="fw-normal mt-1">Ask your questions here</h2>
+        <p style="color:grey" class="mt-1">Ask your question here and get reply from our certified lawyers</p>
+        <div class="box-container">
+            <form>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control w-100 py-3" placeholder="First name" aria-label="First name">
+                    </div>
+                    <div class="col-md-6 mb-1">
+                        <label class="form-label">Work</label>
+                        <input type="text" class="form-control w-100 py-3" placeholder="Work" aria-label="First name">
+                    </div>
+                    
+                 
+                  
+                    <div class="col-12">
+                        <label class="form-label">Your Question</label>
+                        <textarea class="form-control" rows="4" placeholder="Type your legal question here"></textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-dark px-4 mt-2">Submit</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="box-container mt-3">
+            <form>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control w-100 py-3" placeholder="First name" aria-label="First name">
+                    </div>
+                    <div class="col-md-6 mb-1">
+                        <label class="form-label">Work</label>
+                        <input type="text" class="form-control w-100 py-3" placeholder="Work" aria-label="First name">
+                    </div>
+                    
+                 
+                  
+                    <div class="col-12">
+                        <label class="form-label">Your Question</label>
+                        <textarea class="form-control" rows="4" placeholder="Type your legal question here"></textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-dark px-4 mt-2">Submit</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

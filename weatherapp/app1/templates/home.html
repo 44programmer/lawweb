@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .card-container{
+        display: flex;
+        gap:35px;
+    }
+
+</style>
+
+<div class="container">
+
+    <img src="{% static 'images/adboard1.png' %}" class="img-fluid d-block mx-auto py-5 w-100 rounded-5" >
+    <hr>
+    <h5 class="fs-2 text-center my-4 fw-normal">Our Specialization</h5>
+    <hr>
+    <br>
+
+    <div class="container">
+        <div class="card-container">
+            <div class="card" style="width: 18rem;">
+                 <img src="{% static 'images/contract.jpeg'%}" class="card-img-top" alt="...">
+               <div class="card-body">
+                   <h5 class="card-title">Corporate Advisory & Contract Drafting</h5>
+                </div>
+            </div>
+            <div class="card" style="width: 18rem;">
+                 <img src="{% static 'images/ccd.webp'%}" class="card-img-top" alt="...">
+               <div class="card-body">
+                   <h5 class="card-title">Civil & Commercial Dispute Resolution</h5>
+                </div>
+            </div>
+            <div class="card" style="width: 18rem;">
+                 <img src="{% static 'images/familylawyer.jpeg'%}" class="card-img-top" alt="...">
+               <div class="card-body">
+                   <h5 class="card-title">Family Law & Succession Planning</h5>
+                </div>
+            </div>
+              <div class="card" style="width: 18rem;">
+                 <img src="{% static 'images/lawprop.jpg'%}" class="card-img-top" alt="...">
+               <div class="card-body">
+                   <h5 class="card-title">Intellectual Property Filing & Protection</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+
+
+
+
+{% endblock %}  
